@@ -1,4 +1,4 @@
-import './App.css'
+import '../styles/App.css'
 
 function App() {
   // <ScoreLabel text="Best Score" score={bestScore} />
