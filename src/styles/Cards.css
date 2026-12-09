@@ -1,0 +1,6 @@
+#cards {
+  display: grid;
+  justify-self: center;
+  gap: 30px;
+  grid-template-columns: repeat(8, 1fr);
+}

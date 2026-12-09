@@ -30,7 +30,7 @@ function Card({ id, onClick }) {
     }
   }, [id]);
 
-  return <button className="card" onClick={onClick}>
+  return <button className="card" onClick={() => onClick(id)}>
     {pokemonInfo && <>
       <img src={pokemonInfo.imgSrc} alt="" />
       <span>{pokemonInfo.name}</span>

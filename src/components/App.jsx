@@ -1,7 +1,8 @@
 import '../styles/App.css'
 import Card from './Card'
+import Cards from './Cards'
 
-function App() {
+function App() {``
   // <ScoreLabel text="Best Score" score={bestScore} />
   // <ScoreLabel text="Current Score" score={currentScore} />
 
@@ -9,7 +10,7 @@ function App() {
   // <Cards numCards={numCards} onClick={} />
 
   return <>
-    <Card id={1} />
+    <Cards numCards={8} />
   </>
 }
 
