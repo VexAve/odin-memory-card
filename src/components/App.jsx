@@ -2,8 +2,10 @@ import { useRef, useState } from 'react';
 import '../styles/App.css'
 import Cards from './Cards'
 import ScoreLabel from './ScoreLabel'
+import NumberInput from './NumberInput';
 
 function App() {
+  const [numCards, setNumCards] = useState(8);
   const [bestScore, setBestScore] = useState(0);
   const [currentScore, setCurrentScore] = useState(0);
   const clickedIds = useRef(new Set());
@@ -14,7 +16,6 @@ function App() {
       setCurrentScore(0);
     } else {
       clickedIds.current.add(id);
-      console.log("hj");
 
       const nextScore = clickedIds.current.size;
       setBestScore(score => Math.max(score, nextScore));
@@ -22,8 +23,15 @@ function App() {
     }
   }
 
+  function handleChange(e) {
+    setNumCards(e.target.value);
+  }
+
   return <>
-    <ScoreLabel bestScore={bestScore} currentScore={currentScore} />
+    <div id="above-cards">
+      <NumberInput value={numCards} onChange={handleChange}  />
+      <ScoreLabel bestScore={bestScore} currentScore={currentScore} />
+    </div>
     <Cards numCards={8} onClick={handleClick} />
   </>
 }

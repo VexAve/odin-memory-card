@@ -29,7 +29,6 @@ function Cards({ numCards, onClick }) {
   function handleClick(id) {
     setIds(prevIds => shuffleArray(prevIds));
     onClick(id);
-    console.log("h");
   }
 
   return <div id="cards">
