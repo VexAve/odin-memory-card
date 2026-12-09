@@ -12,7 +12,13 @@
   align-items: center;
 
   img {
+    background-color: lightgrey;
+    border-radius: 10px;
     height: 100px;
     width: 100px;
+  }
+
+  span {
+    text-transform: capitalize;
   }
 }
