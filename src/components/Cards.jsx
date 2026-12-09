@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import '../styles/Cards.css'
 import Card from './Card';
 
@@ -23,11 +23,13 @@ function shuffleArray(array) {
   return copy;
 }
 
-function Cards({ numCards }) {
+function Cards({ numCards, onClick }) {
   const [ids, setIds] = useState(() => generateIds(numCards));
 
-  function handleClick() {
-    setIds(shuffleArray(ids));
+  function handleClick(id) {
+    setIds(prevIds => shuffleArray(prevIds));
+    onClick(id);
+    console.log("h");
   }
 
   return <div id="cards">
