@@ -32,7 +32,7 @@ function App() {
       <NumberInput value={numCards} onChange={handleChange}  />
       <ScoreLabel bestScore={bestScore} currentScore={currentScore} />
     </div>
-    <Cards numCards={8} onClick={handleClick} />
+    <Cards key={numCards} numCards={numCards} onClick={handleClick} />
   </>
 }
 
