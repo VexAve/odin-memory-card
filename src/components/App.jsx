@@ -28,6 +28,8 @@ function App() {
   }
 
   return <>
+    <h1>Memory Card Game</h1>
+    <p>Click as many different pokemons in a row! Clicking the same one resets your score.</p>
     <div id="above-cards">
       <NumberInput value={numCards} onChange={handleChange}  />
       <ScoreLabel bestScore={bestScore} currentScore={currentScore} />
