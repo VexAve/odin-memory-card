@@ -1,16 +1,18 @@
-import '../styles/NumberInput.css'
+import "../styles/NumberInput.css";
 
 function NumberInput({ value, onChange }) {
-  return <div id="number-input">
-    <span>Number of cards:{' '}</span>
-    <input
-      type="number"
-      value={value}
-      onChange={onChange}
-      min={1}
-      max={1025}
-    />
-  </div>;
+  return (
+    <div id="number-input">
+      <span>Number of cards: </span>
+      <input
+        type="number"
+        value={value}
+        onChange={onChange}
+        min={1}
+        max={1025}
+      />
+    </div>
+  );
 }
 
-export default NumberInput
+export default NumberInput;

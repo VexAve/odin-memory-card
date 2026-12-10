@@ -1,5 +1,5 @@
-import { useState, useEffect } from 'react'
-import '../styles/Card.css'
+import { useState, useEffect } from "react";
+import "../styles/Card.css";
 
 function Card({ id, onClick }) {
   const [pokemonInfo, setPokemonInfo] = useState(null);
@@ -11,7 +11,7 @@ function Card({ id, onClick }) {
       try {
         const response = await fetch(`https://pokeapi.co/api/v2/pokemon/${id}`);
         const data = await response.json();
-        
+
         if (!ignore) {
           setPokemonInfo({
             name: data.name,
@@ -27,15 +27,19 @@ function Card({ id, onClick }) {
 
     return () => {
       ignore = true;
-    }
+    };
   }, [id]);
 
-  return <button className="card" onClick={() => onClick(id)}>
-    {pokemonInfo && <>
-      <img src={pokemonInfo.imgSrc} alt="" />
-      <span>{pokemonInfo.name}</span>
-    </>}
-  </button>
+  return (
+    <button className="card" onClick={() => onClick(id)}>
+      {pokemonInfo && (
+        <>
+          <img src={pokemonInfo.imgSrc} alt="" />
+          <span>{pokemonInfo.name}</span>
+        </>
+      )}
+    </button>
+  );
 }
 
-export default Card
+export default Card;

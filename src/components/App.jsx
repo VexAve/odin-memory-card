@@ -1,8 +1,8 @@
-import { useRef, useState } from 'react';
-import '../styles/App.css'
-import Cards from './Cards'
-import ScoreLabel from './ScoreLabel'
-import NumberInput from './NumberInput';
+import { useRef, useState } from "react";
+import "../styles/App.css";
+import Cards from "./Cards";
+import ScoreLabel from "./ScoreLabel";
+import NumberInput from "./NumberInput";
 
 function App() {
   const [numCards, setNumCards] = useState(8);
@@ -18,24 +18,31 @@ function App() {
       clickedIds.current.add(id);
 
       const nextScore = clickedIds.current.size;
-      setBestScore(score => Math.max(score, nextScore));
+      setBestScore((score) => Math.max(score, nextScore));
       setCurrentScore(nextScore);
     }
   }
 
   function handleChange(e) {
     setNumCards(e.target.value);
+    setBestScore(0);
+    setCurrentScore(0);
   }
 
-  return <>
-    <h1>Memory Card Game</h1>
-    <p>Click as many different pokemons in a row! Clicking the same one resets your score.</p>
-    <div id="above-cards">
-      <NumberInput value={numCards} onChange={handleChange}  />
-      <ScoreLabel bestScore={bestScore} currentScore={currentScore} />
-    </div>
-    <Cards key={numCards} numCards={numCards} onClick={handleClick} />
-  </>
+  return (
+    <>
+      <h1>Memory Card Game</h1>
+      <p>
+        Click as many different pokemons in a row! Clicking the same one resets
+        your score.
+      </p>
+      <div id="above-cards">
+        <NumberInput value={numCards} onChange={handleChange} />
+        <ScoreLabel bestScore={bestScore} currentScore={currentScore} />
+      </div>
+      <Cards key={numCards} numCards={numCards} onClick={handleClick} />
+    </>
+  );
 }
 
-export default App
+export default App;
