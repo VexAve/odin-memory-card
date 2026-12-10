@@ -9,7 +9,7 @@ function NumberInput({ value, onChange }) {
         value={value}
         onChange={onChange}
         min={1}
-        max={1025}
+        max={1024}
       />
     </div>
   );

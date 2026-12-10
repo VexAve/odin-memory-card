@@ -24,7 +24,7 @@ function App() {
   }
 
   function handleChange(e) {
-    setNumCards(e.target.value);
+    setNumCards(Math.max(1, Math.min(1025, e.target.value)));
     setBestScore(0);
     setCurrentScore(0);
   }
