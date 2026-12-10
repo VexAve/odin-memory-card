@@ -25,6 +25,7 @@ function App() {
 
   function handleChange(e) {
     setNumCards(Math.max(1, Math.min(50, e.target.value)));
+    clickedIds.current.clear();
     setBestScore(0);
     setCurrentScore(0);
   }
